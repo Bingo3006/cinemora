@@ -1,0 +1,2382 @@
+/* =========================================
+   CINEMATIC HOME PAGE
+========================================= */
+
+.home-page {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  overflow: hidden;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.home-hero {
+  position: relative;
+
+  min-height: 560px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 80px 8%;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 75% 45%,
+      rgba(201, 255, 61, 0.08),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(91, 76, 255, 0.08),
+      transparent 30%
+    );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+
+  max-width: 720px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+
+  margin-bottom: 20px;
+
+  color: #c9ff3d;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  max-width: 700px;
+
+  font-size: clamp(48px, 7vw, 92px);
+
+  line-height: 0.95;
+
+  letter-spacing: -4px;
+
+  margin-bottom: 28px;
+
+  color: #f5f2ea;
+}
+
+.hero-content h1 span {
+  display: block;
+
+  color: #c9ff3d;
+}
+
+.hero-description {
+  max-width: 560px;
+
+  color: #8f929d;
+
+  font-size: 17px;
+  line-height: 1.7;
+
+  margin-bottom: 35px;
+}
+
+
+/* =========================================
+   HERO SEARCH
+========================================= */
+
+.hero-search {
+  width: min(620px, 100%);
+}
+
+/*
+   This makes the existing SearchBar
+   feel like part of the hero.
+*/
+
+.hero-search input {
+  width: 100%;
+
+  height: 58px;
+
+  padding: 0 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 14px;
+
+  background: rgba(24, 25, 31, 0.85);
+
+  color: white;
+
+  font-size: 16px;
+
+  outline: none;
+
+  backdrop-filter: blur(15px);
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hero-search input:focus {
+  border-color: rgba(201, 255, 61, 0.6);
+
+  box-shadow:
+    0 0 0 4px rgba(201, 255, 61, 0.08),
+    0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.hero-search input::placeholder {
+  color: #676a74;
+}
+
+
+/* =========================================
+   HERO DECORATION
+========================================= */
+
+.hero-decoration {
+  position: absolute;
+
+  right: 7%;
+  top: 50%;
+
+  width: 420px;
+  height: 420px;
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+}
+
+.hero-orbit {
+  position: absolute;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  border-radius: 50%;
+}
+
+.orbit-one {
+  width: 420px;
+  height: 420px;
+
+  animation: rotateOrbit 35s linear infinite;
+}
+
+.orbit-two {
+  width: 300px;
+  height: 300px;
+
+  top: 60px;
+  left: 60px;
+
+  border-color: rgba(201, 255, 61, 0.12);
+
+  animation: rotateOrbit 25s linear infinite reverse;
+}
+
+.orbit-three {
+  width: 180px;
+  height: 180px;
+
+  top: 120px;
+  left: 120px;
+
+  border-color: rgba(255, 255, 255, 0.1);
+
+  animation: rotateOrbit 18s linear infinite;
+}
+
+.hero-symbol {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 90px;
+  height: 90px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #15171d;
+
+  border: 1px solid rgba(201, 255, 61, 0.2);
+
+  box-shadow:
+    0 0 60px rgba(201, 255, 61, 0.08);
+
+  font-size: 34px;
+}
+
+@keyframes rotateOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.mood-section,
+.results-section {
+  width: 84%;
+  max-width: 1350px;
+
+  margin: 0 auto;
+
+  padding: 70px 0;
+}
+
+.section-heading {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  margin-bottom: 30px;
+}
+
+.section-label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #c9ff3d;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: clamp(24px, 3vw, 34px);
+
+  letter-spacing: -1px;
+}
+
+.section-heading > p {
+  max-width: 300px;
+
+  color: #737680;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  text-align: right;
+}
+
+
+/* =========================================
+   MOOD CARDS
+========================================= */
+
+.mood-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 14px;
+}
+
+.mood-card {
+  position: relative;
+
+  min-height: 145px;
+
+  padding: 22px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+  justify-content: flex-end;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  border-radius: 14px;
+
+  background: #111318;
+
+  color: white;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.mood-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 100px;
+  height: 100px;
+
+  right: -30px;
+  top: -30px;
+
+  border-radius: 50%;
+
+  background: rgba(201, 255, 61, 0.05);
+
+  transition: transform 0.3s ease;
+}
+
+.mood-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(201, 255, 61, 0.3);
+
+  background: #15181e;
+}
+
+.mood-card:hover::before {
+  transform: scale(2);
+}
+
+.mood-icon {
+  position: absolute;
+
+  top: 20px;
+  right: 20px;
+
+  font-size: 25px;
+}
+
+.mood-title {
+  position: relative;
+  z-index: 2;
+
+  margin-bottom: 5px;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mood-description {
+  position: relative;
+  z-index: 2;
+
+  color: #727680;
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   RESULTS
+========================================= */
+
+.results-section {
+  padding-top: 20px;
+}
+
+.results-heading {
+  margin-bottom: 35px;
+}
+
+.result-count {
+  color: #6e717b;
+
+  font-size: 13px;
+}
+
+
+/* =========================================
+   WELCOME STATE
+========================================= */
+
+.welcome-state {
+  min-height: 280px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.welcome-icon {
+  margin-bottom: 15px;
+
+  color: #c9ff3d;
+
+  font-size: 28px;
+}
+
+.welcome-state h2 {
+  margin-bottom: 10px;
+
+  font-size: 24px;
+}
+
+.welcome-state p {
+  max-width: 450px;
+
+  color: #70737d;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   LOADING
+========================================= */
+
+.loading-state {
+  min-height: 280px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  color: #777b85;
+}
+
+.loading-spinner {
+  width: 30px;
+  height: 30px;
+
+  border: 2px solid rgba(255, 255, 255, 0.08);
+
+  border-top-color: #c9ff3d;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+.error-state {
+  min-height: 280px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.error-state > span {
+  font-size: 32px;
+
+  color: #c9ff3d;
+
+  margin-bottom: 15px;
+}
+
+.error-state h2 {
+  margin-bottom: 8px;
+
+  font-size: 22px;
+}
+
+.error-state p {
+  color: #6f727c;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .hero-decoration {
+    opacity: 0.35;
+
+    right: -100px;
+  }
+
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .home-hero {
+    min-height: 500px;
+
+    padding: 60px 7%;
+  }
+
+  .hero-content h1 {
+    font-size: 48px;
+
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-decoration {
+    display: none;
+  }
+
+  .mood-section,
+  .results-section {
+    width: 90%;
+
+    padding: 50px 0;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 10px;
+  }
+
+  .section-heading > p {
+    text-align: left;
+  }
+
+  .mood-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mood-card {
+    min-height: 125px;
+  }
+}
+
+/* =========================================================
+   CINEMA ATMOSPHERE
+========================================================= */
+
+.cinema-home {
+  min-height: 100vh;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(201, 255, 61, 0.045),
+      transparent 35%
+    ),
+    #08090c;
+
+  color: #f5f2ea;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.cinema-hero {
+  position: relative;
+
+  min-height: 720px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 70px 8%;
+
+  overflow: hidden;
+
+  isolation: isolate;
+}
+
+
+/* atmospheric light */
+
+.hero-glow {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 50%;
+
+  filter: blur(100px);
+
+  opacity: 0.12;
+
+  pointer-events: none;
+}
+
+.glow-one {
+  background: #c9ff3d;
+
+  right: 5%;
+  top: 15%;
+}
+
+.glow-two {
+  background: #705cff;
+
+  left: -10%;
+  bottom: -20%;
+}
+
+
+/* subtle film grain */
+
+.hero-noise {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0.035;
+
+  pointer-events: none;
+
+  background-image:
+    repeating-radial-gradient(
+      circle at 0 0,
+      transparent 0,
+      rgba(255,255,255,0.5) 1px,
+      transparent 2px
+    );
+
+  background-size: 5px 5px;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.hero-main {
+  position: relative;
+
+  z-index: 10;
+
+  max-width: 720px;
+}
+
+.hero-kicker {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 25px;
+
+  color: #c9ff3d;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 3px;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #c9ff3d;
+
+  box-shadow:
+    0 0 0 5px rgba(201,255,61,0.08);
+
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(0.65);
+    opacity: 0.5;
+  }
+}
+
+
+.cinema-title {
+  margin: 0;
+
+  font-size: clamp(55px, 7vw, 100px);
+
+  line-height: 0.91;
+
+  letter-spacing: -5px;
+
+  font-weight: 800;
+}
+
+.cinema-title span {
+  color: #c9ff3d;
+
+  position: relative;
+}
+
+.cinema-title span::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  bottom: -4px;
+
+  height: 3px;
+
+  background: #c9ff3d;
+
+  transform: scaleX(0);
+
+  transform-origin: left;
+
+  transition: transform 0.4s ease;
+}
+
+.cinema-title:hover span::after {
+  transform: scaleX(1);
+}
+
+
+.cinema-subtitle {
+  margin: 30px 0;
+
+  color: #858995;
+
+  font-size: 17px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.cinema-search {
+  width: min(590px, 100%);
+
+  margin-bottom: 18px;
+}
+
+.cinema-search input {
+  width: 100%;
+
+  height: 60px;
+
+  padding: 0 22px;
+
+  border-radius: 15px;
+
+  border: 1px solid rgba(255,255,255,0.09);
+
+  outline: none;
+
+  background: rgba(17,19,24,0.85);
+
+  color: white;
+
+  font-size: 16px;
+
+  backdrop-filter: blur(20px);
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.cinema-search input:focus {
+  border-color: rgba(201,255,61,0.5);
+
+  box-shadow:
+    0 0 0 4px rgba(201,255,61,0.06),
+    0 20px 60px rgba(0,0,0,0.35);
+
+  transform: translateY(-2px);
+}
+
+.cinema-search input::placeholder {
+  color: #5f626c;
+}
+
+
+/* =========================================================
+   SURPRISE BUTTON
+========================================================= */
+
+.surprise-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 11px 16px;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  border-radius: 10px;
+
+  background: transparent;
+
+  color: #d9d9d4;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.surprise-button span {
+  color: #c9ff3d;
+
+  font-size: 18px;
+}
+
+.surprise-button small {
+  color: #60636c;
+
+  font-size: 11px;
+}
+
+.surprise-button:hover {
+  background: rgba(201,255,61,0.06);
+
+  border-color: rgba(201,255,61,0.25);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   FLOATING FRAMES
+========================================================= */
+
+.floating-frame {
+  position: absolute;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  background: rgba(255,255,255,0.025);
+
+  backdrop-filter: blur(12px);
+
+  color: rgba(255,255,255,0.35);
+
+  pointer-events: none;
+
+  animation: floatFrame 7s ease-in-out infinite;
+}
+
+.frame-one {
+  width: 65px;
+  height: 85px;
+
+  right: 37%;
+  top: 13%;
+
+  transform: rotate(12deg);
+
+  animation-delay: -2s;
+}
+
+.frame-two {
+  width: 50px;
+  height: 70px;
+
+  right: 8%;
+  bottom: 20%;
+
+  transform: rotate(-15deg);
+
+  animation-delay: -4s;
+}
+
+.frame-three {
+  width: 42px;
+  height: 60px;
+
+  right: 43%;
+  bottom: 9%;
+
+  transform: rotate(7deg);
+
+  animation-delay: -1s;
+}
+
+@keyframes floatFrame {
+
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -18px;
+  }
+}
+
+
+/* =========================================================
+   MOOD ORBIT
+========================================================= */
+
+.mood-orbit {
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  right: -40px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  z-index: 3;
+}
+
+
+/* rings */
+
+.orbit-ring {
+  position: absolute;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255,255,255,0.06);
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.ring-large {
+  width: 600px;
+  height: 600px;
+}
+
+.ring-medium {
+  width: 430px;
+  height: 430px;
+
+  border-color: rgba(201,255,61,0.1);
+}
+
+.ring-small {
+  width: 270px;
+  height: 270px;
+}
+
+
+/* center */
+
+.orbit-center {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 125px;
+  height: 125px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #101218;
+
+  border: 1px solid rgba(201,255,61,0.2);
+
+  box-shadow:
+    0 0 70px rgba(201,255,61,0.08);
+}
+
+.orbit-center span {
+  font-size: 30px;
+
+  margin-bottom: 5px;
+}
+
+.orbit-center small {
+  color: #696c75;
+
+  font-size: 8px;
+
+  line-height: 1.4;
+
+  text-align: center;
+
+  letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   ORBIT MOODS
+========================================================= */
+
+.orbit-mood {
+  position: absolute;
+
+  width: 105px;
+  height: 105px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255,255,255,0.07);
+
+  background: rgba(12,14,18,0.8);
+
+  color: #777a83;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.orbit-mood span {
+  font-size: 22px;
+}
+
+.orbit-mood strong {
+  font-size: 10px;
+
+  font-weight: 600;
+}
+
+.orbit-mood:hover,
+.orbit-mood.active {
+  color: #c9ff3d;
+
+  border-color: rgba(201,255,61,0.35);
+
+  background: rgba(201,255,61,0.06);
+
+  transform: scale(1.12);
+}
+
+
+/* positions */
+
+.mood-0 {
+  top: 15px;
+  left: 247px;
+}
+
+.mood-1 {
+  top: 120px;
+  right: 20px;
+}
+
+.mood-2 {
+  bottom: 80px;
+  right: 40px;
+}
+
+.mood-3 {
+  bottom: 15px;
+  left: 247px;
+}
+
+.mood-4 {
+  bottom: 80px;
+  left: 40px;
+}
+
+.mood-5 {
+  top: 120px;
+  left: 20px;
+}
+
+
+/* =========================================================
+   VIBE SECTION
+========================================================= */
+
+.vibe-section {
+  width: 84%;
+  max-width: 1350px;
+
+  margin: auto;
+
+  padding: 90px 0;
+}
+
+.vibe-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-end;
+
+  margin-bottom: 35px;
+}
+
+.tiny-label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #c9ff3d;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.vibe-header h2,
+.results-intro h2 {
+  margin: 0;
+
+  font-size: clamp(28px, 4vw, 42px);
+
+  letter-spacing: -2px;
+}
+
+.vibe-header p {
+  color: #646770;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   VIBE CARDS
+========================================================= */
+
+.vibe-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 12px;
+}
+
+.vibe-card {
+  position: relative;
+
+  min-height: 175px;
+
+  padding: 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  text-align: left;
+
+  border: 1px solid rgba(255,255,255,0.06);
+
+  border-radius: 15px;
+
+  background: #101217;
+
+  color: white;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.vibe-card:hover,
+.vibe-card.selected {
+  transform: translateY(-6px);
+
+  border-color: rgba(201,255,61,0.28);
+
+  background: #15181d;
+}
+
+.vibe-number {
+  position: absolute;
+
+  top: 18px;
+  right: 20px;
+
+  color: #363941;
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+.vibe-icon {
+  color: #c9ff3d;
+
+  font-size: 28px;
+}
+
+.vibe-card h3 {
+  margin: 0 0 5px;
+
+  font-size: 16px;
+}
+
+.vibe-card p {
+  margin: 0;
+
+  color: #696c75;
+
+  font-size: 12px;
+}
+
+.vibe-arrow {
+  position: absolute;
+
+  right: 20px;
+  bottom: 20px;
+
+  color: #555861;
+
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.vibe-card:hover .vibe-arrow {
+  transform: translateX(5px);
+
+  color: #c9ff3d;
+}
+
+
+/* =========================================================
+   RESULTS
+========================================================= */
+
+.cinema-results {
+  width: 84%;
+  max-width: 1350px;
+
+  margin: auto;
+
+  padding: 20px 0 100px;
+}
+
+.results-intro {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  margin-bottom: 35px;
+}
+
+.movie-count {
+  color: #5f626b;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.cinema-loading {
+  min-height: 350px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+}
+
+.loading-orbit {
+  width: 55px;
+  height: 55px;
+
+  margin-bottom: 20px;
+
+  border: 1px solid rgba(201,255,61,0.2);
+
+  border-top-color: #c9ff3d;
+
+  border-radius: 50%;
+
+  animation: spinCinema 1s linear infinite;
+}
+
+.loading-orbit span {
+  display: block;
+
+  width: 7px;
+  height: 7px;
+
+  margin: 5px;
+
+  border-radius: 50%;
+
+  background: #c9ff3d;
+}
+
+@keyframes spinCinema {
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cinema-loading h3 {
+  margin-bottom: 8px;
+}
+
+.cinema-loading p {
+  color: #5e616a;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty-cinema {
+  min-height: 320px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+}
+
+.empty-symbol {
+  margin-bottom: 15px;
+
+  color: #c9ff3d;
+
+  font-size: 28px;
+
+  animation: emptyFloat 3s ease-in-out infinite;
+}
+
+@keyframes emptyFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.empty-cinema h2 {
+  margin-bottom: 8px;
+
+  font-size: 25px;
+}
+
+.empty-cinema p {
+  max-width: 420px;
+
+  color: #656872;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.cinema-error {
+  min-height: 300px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+}
+
+.cinema-error > span {
+  color: #c9ff3d;
+
+  font-size: 35px;
+
+  margin-bottom: 10px;
+}
+
+.cinema-error p {
+  color: #646770;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .mood-orbit {
+    right: -180px;
+
+    opacity: 0.5;
+  }
+
+  .hero-main {
+    max-width: 650px;
+  }
+
+  .vibe-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 750px) {
+
+  .cinema-hero {
+    min-height: 650px;
+
+    padding: 60px 7%;
+  }
+
+  .mood-orbit {
+    display: none;
+  }
+
+  .cinema-title {
+    font-size: clamp(50px, 13vw, 75px);
+
+    letter-spacing: -3px;
+  }
+
+  .vibe-section,
+  .cinema-results {
+    width: 90%;
+  }
+
+  .vibe-header,
+  .results-intro {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+  }
+
+  .vibe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-frame {
+    opacity: 0.4;
+  }
+}
+
+/* =========================================================
+   MOOD ATMOSPHERE SYSTEM
+========================================================= */
+
+.cinema-home {
+  --mood-primary: #c9ff3d;
+  --mood-secondary: #705cff;
+  --mood-glow: rgba(201, 255, 61, 0.12);
+
+  transition:
+    background 1.2s ease,
+    --mood-primary 1.2s ease;
+
+  background:
+    radial-gradient(
+      circle at 75% 35%,
+      var(--mood-glow),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 15% 85%,
+      rgba(112, 92, 255, 0.06),
+      transparent 35%
+    ),
+    #08090c;
+}
+
+
+/* =========================================================
+   DREAMY
+========================================================= */
+
+.cinema-home.mood-dreamy {
+  --mood-primary: #8ab4ff;
+  --mood-secondary: #a875ff;
+  --mood-glow: rgba(100, 120, 255, 0.20);
+
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(100, 120, 255, 0.22),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(170, 100, 255, 0.16),
+      transparent 40%
+    ),
+    #070912;
+}
+
+
+/* =========================================================
+   MIND-BENDING
+========================================================= */
+
+.cinema-home.mood-mind {
+  --mood-primary: #63e6ff;
+  --mood-secondary: #9b6cff;
+  --mood-glow: rgba(50, 210, 255, 0.20);
+
+  background:
+    radial-gradient(
+      circle at 75% 35%,
+      rgba(50, 210, 255, 0.20),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 30% 75%,
+      rgba(140, 70, 255, 0.18),
+      transparent 40%
+    ),
+    #060b10;
+}
+
+
+/* =========================================================
+   INTENSE
+========================================================= */
+
+.cinema-home.mood-intense {
+  --mood-primary: #ff5c5c;
+  --mood-secondary: #ff8a3d;
+  --mood-glow: rgba(255, 70, 50, 0.20);
+
+  background:
+    radial-gradient(
+      circle at 75% 30%,
+      rgba(255, 60, 40, 0.23),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(255, 130, 40, 0.12),
+      transparent 40%
+    ),
+    #100708;
+}
+
+
+/* =========================================================
+   EMOTIONAL
+========================================================= */
+
+.cinema-home.mood-emotional {
+  --mood-primary: #ff7eb6;
+  --mood-secondary: #c77dff;
+  --mood-glow: rgba(255, 90, 170, 0.18);
+
+  background:
+    radial-gradient(
+      circle at 70% 35%,
+      rgba(255, 90, 170, 0.20),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(180, 90, 255, 0.14),
+      transparent 40%
+    ),
+    #100810;
+}
+
+
+/* =========================================================
+   STRANGE
+========================================================= */
+
+.cinema-home.mood-strange {
+  --mood-primary: #b5ff4d;
+  --mood-secondary: #35e0c0;
+  --mood-glow: rgba(100, 255, 100, 0.17);
+
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(100, 255, 100, 0.18),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(20, 220, 180, 0.12),
+      transparent 40%
+    ),
+    #080d0b;
+}
+
+
+/* =========================================================
+   FUN
+========================================================= */
+
+.cinema-home.mood-fun {
+  --mood-primary: #ffd65a;
+  --mood-secondary: #ff8b3d;
+  --mood-glow: rgba(255, 190, 50, 0.19);
+
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(255, 190, 50, 0.20),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(255, 110, 50, 0.14),
+      transparent 40%
+    ),
+    #0f0c07;
+}
+
+
+/* =========================================================
+   MAKE THE UI FOLLOW THE MOOD
+========================================================= */
+
+.cinema-home .hero-kicker {
+  color: var(--mood-primary);
+
+  transition: color 1s ease;
+}
+
+.cinema-home .pulse-dot {
+  background: var(--mood-primary);
+
+  box-shadow:
+    0 0 0 5px color-mix(
+      in srgb,
+      var(--mood-primary) 10%,
+      transparent
+    );
+
+  transition: background 1s ease;
+}
+
+.cinema-home .cinema-title span {
+  color: var(--mood-primary);
+
+  transition: color 1s ease;
+}
+
+.cinema-home .cinema-title span::after {
+  background: var(--mood-primary);
+
+  transition: background 1s ease;
+}
+
+.cinema-home .orbit-center {
+  border-color: color-mix(
+    in srgb,
+    var(--mood-primary) 30%,
+    transparent
+  );
+
+  box-shadow:
+    0 0 70px color-mix(
+      in srgb,
+      var(--mood-primary) 10%,
+      transparent
+    );
+
+  transition:
+    border-color 1s ease,
+    box-shadow 1s ease;
+}
+
+.cinema-home .orbit-mood:hover,
+.cinema-home .orbit-mood.active {
+  color: var(--mood-primary);
+
+  border-color: color-mix(
+    in srgb,
+    var(--mood-primary) 35%,
+    transparent
+  );
+
+  background: color-mix(
+    in srgb,
+    var(--mood-primary) 7%,
+    transparent
+  );
+}
+
+.cinema-home .vibe-icon {
+  color: var(--mood-primary);
+
+  transition: color 1s ease;
+}
+
+.cinema-home .tiny-label {
+  color: var(--mood-primary);
+
+  transition: color 1s ease;
+}
+
+.cinema-home .loading-orbit {
+  border-top-color: var(--mood-primary);
+}
+
+.cinema-home .loading-orbit span {
+  background: var(--mood-primary);
+}
+
+.cinema-home .empty-symbol {
+  color: var(--mood-primary);
+
+  transition: color 1s ease;
+}
+
+/* =========================================================
+   CINEMATIC MOOD ENVIRONMENTS
+========================================================= */
+
+/* Base atmospheric layers */
+
+.cinema-hero::before,
+.cinema-hero::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: -1;
+
+  transition:
+    opacity 1s ease,
+    transform 1s ease,
+    filter 1s ease;
+}
+
+
+/* =========================================================
+   DEFAULT ATMOSPHERE
+========================================================= */
+
+.cinema-hero::before {
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(201, 255, 61, 0.08),
+      transparent 25%
+    );
+
+  opacity: 1;
+}
+
+
+/* =========================================================
+   🌙 DREAMY
+========================================================= */
+
+.mood-dreamy .cinema-hero::before {
+  opacity: 1;
+
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.7) 1px, transparent 2px),
+    radial-gradient(circle, rgba(150,180,255,0.5) 1px, transparent 2px);
+
+  background-size:
+    90px 90px,
+    140px 140px;
+
+  animation: dreamyStars 25s linear infinite;
+}
+
+.mood-dreamy .cinema-hero::after {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(110,130,255,0.13),
+      transparent 55%
+    );
+
+  filter: blur(40px);
+
+  animation: dreamyGlow 7s ease-in-out infinite;
+}
+
+@keyframes dreamyStars {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(90px);
+  }
+}
+
+@keyframes dreamyGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   🧠 MIND-BENDING
+========================================================= */
+
+.mood-mind .cinema-hero::before {
+  opacity: 0.5;
+
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 60px,
+      rgba(80,220,255,0.05) 61px,
+      transparent 62px
+    );
+
+  animation: mindGrid 12s linear infinite;
+}
+
+.mood-mind .cinema-hero::after {
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent,
+      rgba(100,80,255,0.12),
+      transparent,
+      rgba(50,220,255,0.1),
+      transparent
+    );
+
+  border-radius: 50%;
+
+  width: 800px;
+  height: 800px;
+
+  left: auto;
+  right: -100px;
+  top: 0;
+
+  animation: mindRotate 18s linear infinite;
+}
+
+@keyframes mindGrid {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(80px, 80px);
+  }
+}
+
+@keyframes mindRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   🔥 INTENSE
+========================================================= */
+
+.mood-intense .cinema-hero::before {
+  background:
+    radial-gradient(
+      circle at 70% 40%,
+      rgba(255,50,30,0.2),
+      transparent 30%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 100px,
+      rgba(255,80,40,0.025) 101px
+    );
+
+  animation: intensePulse 2.5s ease-in-out infinite;
+}
+
+.mood-intense .cinema-hero::after {
+  background:
+    radial-gradient(
+      ellipse at 75% 50%,
+      rgba(255,60,30,0.18),
+      transparent 50%
+    );
+
+  filter: blur(50px);
+
+  animation: intenseGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes intensePulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes intenseGlow {
+  0%,
+  100% {
+    transform: scale(0.95);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+
+/* =========================================================
+   💗 EMOTIONAL
+========================================================= */
+
+.mood-emotional .cinema-hero::before {
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(255,130,190,0.4) 1px,
+      transparent 2px
+    );
+
+  background-size: 120px 120px;
+
+  animation: emotionalFloat 18s linear infinite;
+}
+
+.mood-emotional .cinema-hero::after {
+  background:
+    radial-gradient(
+      circle at 70% 40%,
+      rgba(255,100,180,0.14),
+      transparent 35%
+    );
+
+  filter: blur(60px);
+
+  animation: emotionalBreath 6s ease-in-out infinite;
+}
+
+@keyframes emotionalFloat {
+  from {
+    transform: translateY(0) translateX(0);
+  }
+
+  to {
+    transform: translateY(-100px) translateX(40px);
+  }
+}
+
+@keyframes emotionalBreath {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   ☢️ STRANGE
+========================================================= */
+
+.mood-strange .cinema-hero::before {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 8px,
+      rgba(100,255,100,0.025) 9px
+    );
+
+  animation: strangeScan 4s linear infinite;
+}
+
+.mood-strange .cinema-hero::after {
+  background:
+    conic-gradient(
+      transparent,
+      rgba(100,255,120,0.1),
+      transparent 25%,
+      rgba(30,220,180,0.08),
+      transparent
+    );
+
+  animation:
+    strangeRotate 9s linear infinite,
+    strangeGlitch 3s steps(2) infinite;
+}
+
+@keyframes strangeScan {
+  from {
+    transform: translateY(-30px);
+  }
+
+  to {
+    transform: translateY(30px);
+  }
+}
+
+@keyframes strangeRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes strangeGlitch {
+  0%,
+  90%,
+  100% {
+    filter: blur(30px);
+  }
+
+  92% {
+    filter: blur(5px);
+    transform: translateX(10px);
+  }
+
+  94% {
+    transform: translateX(-10px);
+  }
+}
+
+
+/* =========================================================
+   ✦ FUN
+========================================================= */
+
+.mood-fun .cinema-hero::before {
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(255,210,70,0.6) 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle,
+      rgba(255,120,60,0.5) 2px,
+      transparent 3px
+    );
+
+  background-size:
+    80px 80px,
+    130px 130px;
+
+  animation: funParticles 8s linear infinite;
+}
+
+.mood-fun .cinema-hero::after {
+  background:
+    conic-gradient(
+      from 0deg,
+      rgba(255,210,70,0.06),
+      transparent,
+      rgba(255,100,60,0.08),
+      transparent
+    );
+
+  border-radius: 50%;
+
+  animation: funSpin 12s linear infinite;
+}
+
+@keyframes funParticles {
+  from {
+    transform: translateY(100px);
+  }
+
+  to {
+    transform: translateY(-100px);
+  }
+}
+
+@keyframes funSpin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.1);
+  }
+
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+
+/* =========================================================
+   MAKE FLOATING FRAMES REACT
+========================================================= */
+
+.mood-dreamy .floating-frame {
+  animation-duration: 10s;
+}
+
+.mood-mind .floating-frame {
+  animation:
+    frameMind 3s ease-in-out infinite;
+}
+
+.mood-intense .floating-frame {
+  animation:
+    frameIntense 1.5s ease-in-out infinite;
+}
+
+.mood-emotional .floating-frame {
+  animation-duration: 9s;
+}
+
+.mood-strange .floating-frame {
+  animation:
+    frameStrange 2s steps(3) infinite;
+}
+
+.mood-fun .floating-frame {
+  animation:
+    frameFun 2.5s ease-in-out infinite;
+}
+
+
+@keyframes frameMind {
+
+  0%,
+  100% {
+    transform: rotate(8deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-12deg) translateY(-15px);
+  }
+}
+
+
+@keyframes frameIntense {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+
+@keyframes frameStrange {
+
+  0% {
+    transform: translateX(0) rotate(8deg);
+  }
+
+  30% {
+    transform: translateX(8px) rotate(-5deg);
+  }
+
+  60% {
+    transform: translateX(-6px) rotate(12deg);
+  }
+
+  100% {
+    transform: translateX(0) rotate(8deg);
+  }
+}
+
+
+@keyframes frameFun {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(8deg);
+  }
+
+  50% {
+    transform: translateY(-25px) rotate(-8deg);
+  }
+}
+
+
+/* =========================================================
+   MOOD TRANSITION
+========================================================= */
+
+.cinema-hero,
+.hero-main,
+.mood-orbit,
+.vibe-section,
+.cinema-results {
+  transition:
+    color 0.8s ease,
+    opacity 0.8s ease;
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cinema-hero::before,
+  .cinema-hero::after,
+  .floating-frame,
+  .loading-orbit,
+  .empty-symbol {
+    animation: none !important;
+  }
+}
